@@ -1,0 +1,21 @@
+# scufbridge — grant the locally logged-in user access to the SCUF Envision
+# Pro's evdev and hidraw nodes (via logind's uaccess mechanism), so the
+# scufbridge user service can open them without root.
+#
+#   V1 wireless dongle  2e95:434d
+#   V1 wired            2e95:434e
+#   V2 wireless         1b1c:3a05
+#   V2 wired            1b1c:3a06
+
+# V1 wireless dongle
+SUBSYSTEM=="input", ATTRS{idVendor}=="2e95", ATTRS{idProduct}=="434d", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e95", ATTRS{idProduct}=="434d", TAG+="uaccess"
+# V1 wired
+SUBSYSTEM=="input", ATTRS{idVendor}=="2e95", ATTRS{idProduct}=="434e", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e95", ATTRS{idProduct}=="434e", TAG+="uaccess"
+# V2 wireless
+SUBSYSTEM=="input", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="3a05", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="3a05", TAG+="uaccess"
+# V2 wired
+SUBSYSTEM=="input", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="3a06", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="3a06", TAG+="uaccess"

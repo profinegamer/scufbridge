@@ -1,0 +1,13 @@
+[package]
+name = "scufbridge"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Compatibility layer that makes the SCUF Envision Pro controller work on Linux"
+repository = "https://github.com/profinegamer/scufbridge"
+
+[dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = 3

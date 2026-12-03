@@ -1,0 +1,11 @@
+[Unit]
+Description=scufbridge — SCUF Envision Pro compatibility layer
+After=default.target
+
+[Service]
+ExecStart=/usr/local/bin/scufbridge run
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
