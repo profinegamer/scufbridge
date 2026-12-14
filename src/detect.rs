@@ -8,6 +8,12 @@
 //! * V2 wireless:        1b1c:3a05
 //! * V2 wired:           1b1c:3a06
 //!
+//! Verified on real hardware (2026-12-13): the V1 dongle enumerates as
+//! 2e95:5046 with a single vendor interface while the controller is off,
+//! then re-enumerates as 2e95:434e once the pad connects, naming itself
+//! "Scuf Gaming SCUF PC Controller Dongle" — no "Envision" in the name.
+//! Name matching therefore keys on "scuf" alone.
+//!
 //! evdev nodes are found by scanning /dev/input/by-id symlink names, then
 //! verified by capability scoring (the pad exposes several interfaces; only
 //! one carries the full gamepad layout). A fallback scans every
@@ -166,7 +172,7 @@ fn by_id_rank(link_name: &str) -> u32 {
     }
 }
 
-/// All evdev candidates whose by-id name mentions scuf + envision.
+/// All evdev candidates whose by-id name mentions scuf.
 pub fn evdev_candidates_by_id() -> Vec<EvdevCandidate> {
     let mut out = Vec::new();
     let entries = match fs::read_dir("/dev/input/by-id") {
@@ -176,7 +182,7 @@ pub fn evdev_candidates_by_id() -> Vec<EvdevCandidate> {
     for entry in entries.flatten() {
         let link_name = entry.file_name().to_string_lossy().into_owned();
         let lower = link_name.to_ascii_lowercase();
-        if !(lower.contains("scuf") && lower.contains("envision")) {
+        if !lower.contains("scuf") {
             continue;
         }
         if lower.contains("virtual") {
@@ -209,7 +215,7 @@ pub fn evdev_candidates_by_id() -> Vec<EvdevCandidate> {
     out
 }
 
-/// Fallback: every /dev/input/event* whose EVIOCGNAME mentions scuf + envision.
+/// Fallback: every /dev/input/event* whose EVIOCGNAME mentions scuf.
 pub fn evdev_candidates_by_name() -> Vec<EvdevCandidate> {
     use std::os::unix::io::AsRawFd;
     let mut out = Vec::new();
@@ -232,7 +238,7 @@ pub fn evdev_candidates_by_name() -> Vec<EvdevCandidate> {
             None => continue,
         };
         let lower = name.to_ascii_lowercase();
-        if !(lower.contains("scuf") && lower.contains("envision")) {
+        if !lower.contains("scuf") || lower.contains("virtual") {
             continue;
         }
         let features = score_fd(file.as_raw_fd());
