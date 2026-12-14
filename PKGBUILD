@@ -1,6 +1,6 @@
 # Maintainer: Shy moth <profinegamer@users.noreply.github.com>
 pkgname=scufbridge
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Compatibility layer that makes the SCUF Envision Pro controller work on Linux"
 arch=('x86_64')
